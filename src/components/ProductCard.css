@@ -1,0 +1,36 @@
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 300px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.product-card h2 {
+  color: black;
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.product-card h2 {
+  font-size: 1.2rem;
+  margin: 12px 0 8px;
+}
+
+.product-card .price {
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.product-card p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/*Used AI*/
