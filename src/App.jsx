@@ -1,15 +1,24 @@
-import ProductCard from './components/ProductCard'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
-import Hero from './components/Hero'
 import Footer from './components/Footer'
-import {useState} from 'react'
+import {useState, useEffect} from 'react'
+import HomePage from './pages/HomePage'
+import ProductsPage from './pages/ProductsPage'
+import CartPage from './pages/CartPage'
 import './App.css'
-import shoppingImage from './assets/Shopping.png'
-import CartItem from './components/CartItem'
+
 
 function App() {
 
-const [cart, setCart] = useState([])
+const [cart, setCart] = useState(() => {
+  const savedCart = localStorage.getItem('cart')
+  return savedCart ? JSON.parse(savedCart) : []
+})
+
+useEffect(() => {
+  localStorage.setItem('cart', JSON.stringify(cart))
+}, [cart])
+
 const addToCart = (product) => {
   setCart([...cart, product])
   console.log('Added to cart:', product)
@@ -17,7 +26,7 @@ const addToCart = (product) => {
 const removeFromCart = (indexToRemove) => {
   setCart(cart.filter((_, index) => index !== indexToRemove))
 }
-const cartTotal = cart.reduce((total, item) => total + item.price, 0);
+
 const products = [
   { 
     id: 1, 
@@ -63,48 +72,39 @@ const products = [
   }
 ];
   return(
-    <div>
-      <Header name="Rodrigo's Online Store" cartLength={cart.length}/>
-      <Hero
-      title="Welcome to My Online Store"
-      subtitle="Best deals every day"
-      CallToAction="Shop Now"
-      image={shoppingImage}
+    <BrowserRouter>
+      <Header
+        name = "Rodrigo's Online Store"
+        cartLength={cart.length}
       />
-      {products.map(product => (
-      <ProductCard
-      key={product.id}
-      name={product.name}
-      price={product.price}
-      image={product.image}
-      description={product.description}
-      addToCart={() => addToCart(product)}
-
       
-      />
-))}
-      <div className="cart">  
-      <h2>Your Cart</h2>
-
-      {cart.length === 0 ? (
-        <p>Your cart is empty</p>
-      ) : (
-        cart.map((item, index) => (
-          <CartItem
-            key={index}
-            name={item.name}
-            price={item.price}
-            onRemove={() => removeFromCart(index)}
-          />
-        ))
-      )}
-      <h3>Total: ${cartTotal.toFixed(2)}</h3>
-</div>
-      <Footer
-      StoreInfo="My Online Store"
-      ContactInfo="Contact us: support@mystore.com"
-      />
-    </div>
+      <Routes>
+        <Route path ="/" element={<HomePage />} />
+        <Route
+          path="/products"
+          element={
+            <ProductsPage
+              products={products}
+              addToCart={addToCart}
+            />
+          }
+        />
+         <Route
+          path="/cart"
+          element={
+            <CartPage
+              products={cart}
+              removeFromCart={removeFromCart}
+            />
+          }
+        />
+      </Routes>
+        <Footer
+          StoreInfo="My Online Store"
+          ContactInfo="Contact us: support@mystore.com"
+        />
+    </BrowserRouter>
   )
 }
+    
 export default App
